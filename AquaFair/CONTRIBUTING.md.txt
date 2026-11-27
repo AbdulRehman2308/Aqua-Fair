@@ -1,0 +1,29 @@
+# AquaFair – Contribution Guidelines
+
+## 1. Main Branch
+- The `main` branch contains stable and tested code.
+- Do not directly develop features on `main`.
+
+## 2. Development Branches
+- Create a separate feature branch for each module.
+- Create feature branches from the latest `main` branch.
+
+## 3. Commit Rules
+- Use clear commit messages.
+- Commit only related changes.
+- Build and test your code before pushing.
+
+## 4. Collaboration
+- Pull the latest changes before starting work.
+- Do not overwrite another developer's work.
+- Inform the project head about completed modules.
+
+## 5. Integration
+- Push completed feature branches to GitHub.
+- Create a Pull Request into `main`.
+- Review and test changes before merging.
+
+## 6. Project Standards
+- Use C++17 and MSVC.
+- Follow the agreed class structure and project proposal.
+- Keep header files in `include/`, source files in `src/`, and data files in `data/`.
