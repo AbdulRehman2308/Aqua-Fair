@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AquaFair.cpp">
+    <ClCompile Include="src\AquaFair.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
