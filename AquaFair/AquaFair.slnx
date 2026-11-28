@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="AquaFair/AquaFair.vcxproj" />
+  <Project Path="AquaFair/AquaFair.vcxproj" Id="f447aa61-bf5d-4d58-966f-8552751a709a" />
 </Solution>
