@@ -20,11 +20,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\AquaFair.cpp" />
+    <ClCompile Include="src\WaterSupply.cpp" />
+    <ClCompile Include="src\WaterTank.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\WaterSupply.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{f447aa61-bf5d-4d58-966f-8552751a709a}</ProjectGuid>
+    <ProjectGuid>{F447AA61-BF5D-4D58-966F-8552751A709A}</ProjectGuid>
     <RootNamespace>AquaFair</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
