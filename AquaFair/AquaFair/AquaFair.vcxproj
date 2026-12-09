@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="ResidentialArea.cpp" />
+    <ClCompile Include="ShortageAnalyzer.cpp" />
     <ClCompile Include="src\AquaFair.cpp" />
     <ClCompile Include="src\WaterSupply.cpp" />
     <ClCompile Include="src\WaterTank.cpp" />
@@ -31,6 +32,7 @@
     <ClInclude Include="include\WaterTank.h" />
     <ClInclude Include="Persistable.h" />
     <ClInclude Include="ResidentialArea.h" />
+    <ClInclude Include="ShortageAnalyzer.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
