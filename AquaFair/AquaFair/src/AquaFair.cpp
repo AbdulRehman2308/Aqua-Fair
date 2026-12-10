@@ -4,6 +4,7 @@
 #include "WaterSupply.h"
 #include "../ResidentialArea.h"
 #include "../WaterDistributor.h"
+#include "../DistributionComparator.h"
 
 using namespace std;
 
@@ -54,6 +55,6 @@ int main()
         cout << area.getName() << ": "
             << area.getAllocatedWater() << " litres" << endl;
     }
-
+    DistributionComparator::compareDistributions(equalAreas, priorityAreas);
     return 0;
 }
