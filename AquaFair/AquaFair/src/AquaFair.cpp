@@ -1,6 +1,8 @@
 
 #include <iostream>
 #include <vector>
+#include <map>
+#include <set>
 #include <exception>
 
 #include "WaterTank.h"
@@ -111,6 +113,46 @@ int main()
 
         // Friend Function Test
         compareHouseholds(h1, h2);
+
+        // STL Map Test
+        map<int, Household> householdMap;
+
+        householdMap.insert({ h1.getHouseholdID(), h1 });
+        householdMap.insert({ h2.getHouseholdID(), h2 });
+
+        cout << "\n--- Household Map Search ---" << endl;
+
+        auto mapResult = householdMap.find(101);
+
+        if (mapResult != householdMap.end())
+        {
+            cout << "Household found using ID 101:" << endl;
+            mapResult->second.displayHousehold();
+        }
+        else
+        {
+            cout << "Household not found!" << endl;
+        }
+
+        // STL Set Test
+        set<int> householdIDs;
+
+        householdIDs.insert(h1.getHouseholdID());
+        householdIDs.insert(h2.getHouseholdID());
+
+        // Trying to insert duplicate ID
+        householdIDs.insert(h1.getHouseholdID());
+
+        cout << "\n--- Household Set Test ---" << endl;
+        cout << "Unique Household IDs: ";
+
+        for (int id : householdIDs)
+        {
+            cout << id << " ";
+        }
+
+        cout << "\nTotal Unique Household IDs: "
+            << householdIDs.size() << endl;
 
         // Add Households to Area A
         areas[0].addHousehold(h1);
