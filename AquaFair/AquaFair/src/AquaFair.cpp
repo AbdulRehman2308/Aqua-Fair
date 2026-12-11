@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 
@@ -7,6 +8,8 @@
 #include "../RequestManager.h"
 #include "../ResidentialArea.h"
 #include "../ShortageAnalyzer.h"
+#include "../WaterDistributor.h"
+#include "../DistributionComparator.h"
 
 using namespace std;
 
@@ -22,9 +25,10 @@ int main()
 
     supply.reduceSupply(20);
 
+    double availableWater = supply.getTotalAvailable();
+
     cout << "\nAfter 20% Supply Reduction:" << endl;
-    cout << "Available Water: " << supply.getTotalAvailable() << " litres" << endl;
-    cout << "Tank Water Level: " << supply.getTank().getCurrentLevel() << " litres" << endl;
+    cout << "Available Water: " << availableWater << " litres" << endl;
 
     // Emergency Water Request
     ResidentialArea area(1, "Area A", 1000, 700, 400);
@@ -34,8 +38,6 @@ int main()
         "Emergency water shortage",
         UrgencyLevel::High
     );
-
-    double availableWater = supply.getTotalAvailable();
 
     bool valid = RequestManager::validateRequest(
         request, area, availableWater
@@ -71,13 +73,14 @@ int main()
             << availableWater << " litres" << endl;
     }
 
-    // Residential Areas and Shortage Ranking
+    // Create Residential Areas
     vector<ResidentialArea> areas;
 
     areas.push_back(ResidentialArea(1, "Area A", 1000, 700, 400));
     areas.push_back(ResidentialArea(2, "Area B", 1500, 900, 400));
     areas.push_back(ResidentialArea(3, "Area C", 800, 500, 400));
 
+    // Shortage Ranking
     ShortageAnalyzer::rankAreas(areas);
 
     cout << "\n--- Water Shortage Ranking ---" << endl;
@@ -92,6 +95,35 @@ int main()
 
         cout << "----------------------" << endl;
     }
+
+    // Separate copies for both distribution methods
+    vector<ResidentialArea> equalAreas = areas;
+    vector<ResidentialArea> priorityAreas = areas;
+
+    // Equal Distribution
+    WaterDistributor::equalDistribution(equalAreas, availableWater);
+
+    cout << "\n--- Equal Distribution ---" << endl;
+
+    for (const ResidentialArea& residentialArea : equalAreas)
+    {
+        cout << residentialArea.getName() << ": "
+            << residentialArea.getAllocatedWater() << " litres" << endl;
+    }
+
+    // Priority Distribution
+    WaterDistributor::priorityDistribution(priorityAreas, availableWater);
+
+    cout << "\n--- Priority Distribution ---" << endl;
+
+    for (const ResidentialArea& residentialArea : priorityAreas)
+    {
+        cout << residentialArea.getName() << ": "
+            << residentialArea.getAllocatedWater() << " litres" << endl;
+    }
+
+    // Compare Both Distribution Methods
+    DistributionComparator::compareDistributions(equalAreas, priorityAreas);
 
     return 0;
 }
