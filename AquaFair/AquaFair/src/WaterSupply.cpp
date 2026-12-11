@@ -14,6 +14,14 @@ double WaterSupply::getTotalAvailable() const
 {
     return totalAvailable;
 }
+void WaterSupply::deductWater(double amount)
+{
+    if (amount > 0 && amount <= totalAvailable)
+    {
+        totalAvailable -= amount;
+        tank.removeWater(amount);
+    }
+}
 
 void WaterSupply::reduceSupply(double percentage)
 {

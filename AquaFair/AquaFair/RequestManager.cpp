@@ -1,3 +1,4 @@
+
 #include "RequestManager.h"
 
 // System Validation
@@ -6,26 +7,21 @@ bool RequestManager::validateRequest(
     const ResidentialArea& area,
     double availableWater)
 {
-    // Check correct area
     if (request.getAreaId() != area.getId())
         return false;
 
-    // Check requested amount
     if (request.getRequestedAmount() <= 0)
         return false;
 
-    // Check available water
     if (availableWater < request.getRequestedAmount())
         return false;
 
-    // Check remaining shortage
     double shortage =
         area.getRequiredWater() - area.getAllocatedWater();
 
     if (shortage <= 0)
         return false;
 
-    // Request cannot exceed actual shortage
     if (request.getRequestedAmount() > shortage)
         return false;
 
@@ -36,31 +32,31 @@ bool RequestManager::validateRequest(
 bool RequestManager::reviewRequest(
     WaterRequest& request,
     ResidentialArea& area,
-    double& availableWater,
+    WaterSupply& supply,
     bool adminApproved)
 {
     if (request.getStatus() != RequestStatus::Pending)
         return false;
 
-    // System validation
-    if (!validateRequest(request, area, availableWater))
+    if (!validateRequest(
+        request, area, supply.getTotalAvailable()))
     {
         request.setStatus(RequestStatus::Rejected);
         return false;
     }
 
-    // Admin decision
     if (!adminApproved)
     {
         request.setStatus(RequestStatus::Rejected);
         return false;
     }
 
-    // Allocate requested water
+    // Update area's allocated water
     area.setAllocatedWater(
         area.getAllocatedWater() + request.getRequestedAmount());
 
-    availableWater -= request.getRequestedAmount();
+    // Deduct water from supply and tank
+    supply.deductWater(request.getRequestedAmount());
 
     request.setStatus(RequestStatus::Approved);
 

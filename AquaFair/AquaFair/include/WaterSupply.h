@@ -18,6 +18,7 @@ public:
     double getTotalAvailable() const;
 
     void reduceSupply(double percentage);
+    void deductWater(double amount);
 
     WaterTank& getTank();
 };
