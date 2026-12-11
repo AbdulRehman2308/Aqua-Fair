@@ -20,17 +20,21 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Entity.cpp" />
+    <ClCompile Include="RequestManager.cpp" />
     <ClCompile Include="ResidentialArea.cpp" />
     <ClCompile Include="src\AquaFair.cpp" />
     <ClCompile Include="src\WaterSupply.cpp" />
     <ClCompile Include="src\WaterTank.cpp" />
+    <ClCompile Include="WaterRequest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Entity.h" />
     <ClInclude Include="include\WaterSupply.h" />
     <ClInclude Include="include\WaterTank.h" />
     <ClInclude Include="Persistable.h" />
+    <ClInclude Include="RequestManager.h" />
     <ClInclude Include="ResidentialArea.h" />
+    <ClInclude Include="WaterRequest.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
