@@ -38,6 +38,20 @@ int main()
         cout << "\nAfter 20% Supply Reduction:" << endl;
         cout << "Available Water: " << availableWater << " litres" << endl;
 
+        // Function Overloading Test
+        WaterSupply testSupply("Test Reservoir", 1000, 1000);
+
+        testSupply.reduceSupply();
+
+        cout << "\n--- Function Overloading Test ---" << endl;
+        cout << "Default 20% Reduction: "
+            << testSupply.getTotalAvailable() << " litres" << endl;
+
+        testSupply.reduceSupply(30);
+
+        cout << "After Additional 30% Reduction: "
+            << testSupply.getTotalAvailable() << " litres" << endl;
+
         // Emergency Water Request
         ResidentialArea area(1, "Area A", 1000, 700, 400);
 

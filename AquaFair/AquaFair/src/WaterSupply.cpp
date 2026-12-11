@@ -1,3 +1,4 @@
+
 #include "WaterSupply.h"
 
 WaterSupply::WaterSupply(string sourceName, double totalAvailable, double tankCapacity)
@@ -13,6 +14,11 @@ string WaterSupply::getSourceName() const
 double WaterSupply::getTotalAvailable() const
 {
     return totalAvailable;
+}
+
+void WaterSupply::reduceSupply()
+{
+    reduceSupply(20);
 }
 
 void WaterSupply::reduceSupply(double percentage)
