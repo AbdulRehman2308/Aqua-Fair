@@ -7,6 +7,7 @@
 
 #include "WaterTank.h"
 #include "WaterSupply.h"
+#include "../Entity.h"
 #include "../WaterRequest.h"
 #include "../RequestManager.h"
 #include "../ResidentialArea.h"
@@ -140,7 +141,6 @@ int main()
         householdIDs.insert(h1.getHouseholdID());
         householdIDs.insert(h2.getHouseholdID());
 
-        // Trying to insert duplicate ID
         householdIDs.insert(h1.getHouseholdID());
 
         cout << "\n--- Household Set Test ---" << endl;
@@ -260,6 +260,18 @@ int main()
         DistributionComparator::compareDistributions(
             equalAreas, priorityAreas
         );
+
+        // Static Counter Test
+        cout << "\n--- Static Counter Test ---" << endl;
+
+        cout << "Next Residential Area ID: "
+            << Entity::getNextId() << endl;
+
+        cout << "Next Household ID: "
+            << Household::getNextHouseholdID() << endl;
+
+        cout << "Total Simulation Runs: "
+            << Simulation::getSimulationRuns() << endl;
     }
     catch (const exception& e)
     {

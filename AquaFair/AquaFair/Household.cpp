@@ -7,6 +7,8 @@
 
 using namespace std;
 
+int Household::nextHouseholdID = 1;
+
 Household::Household()
 {
     householdID = 0;
@@ -23,6 +25,16 @@ Household::Household(int id, string name, int people, double requirement)
     numberOfPeople = people;
     waterRequirement = requirement;
     waterAllocated = 0;
+
+    if (id >= nextHouseholdID)
+    {
+        nextHouseholdID = id + 1;
+    }
+}
+
+int Household::getNextHouseholdID()
+{
+    return nextHouseholdID;
 }
 
 // Destructor

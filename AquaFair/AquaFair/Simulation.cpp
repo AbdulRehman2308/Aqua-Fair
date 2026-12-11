@@ -1,6 +1,8 @@
 #include "Simulation.h"
 #include <stdexcept>
 
+int Simulation::simulationRuns = 0;
+
 double Simulation::simulateSupplyReduction(
     WaterSupply& supply,
     double reductionPercentage)
@@ -13,5 +15,12 @@ double Simulation::simulateSupplyReduction(
 
     supply.reduceSupply(reductionPercentage);
 
+    simulationRuns++;
+
     return supply.getTotalAvailable();
+}
+
+int Simulation::getSimulationRuns()
+{
+    return simulationRuns;
 }
