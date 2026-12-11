@@ -25,6 +25,11 @@ Household::Household(int id, string name, int people, double requirement)
     waterAllocated = 0;
 }
 
+// Destructor
+Household::~Household()
+{
+}
+
 void Household::setWaterAllocated(double water)
 {
     if (water >= 0)

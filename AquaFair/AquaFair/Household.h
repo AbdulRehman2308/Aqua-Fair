@@ -22,6 +22,9 @@ public:
 
     Household(int id, string name, int people, double requirement);
 
+    // Destructor
+    ~Household();
+
     void setWaterAllocated(double water);
 
     int getHouseholdID() const;
