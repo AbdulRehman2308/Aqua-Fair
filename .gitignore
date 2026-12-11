@@ -425,3 +425,4 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 /AquaFair/AquaFair/requests.txt
+/AquaFair/AquaFair/areas.txt
