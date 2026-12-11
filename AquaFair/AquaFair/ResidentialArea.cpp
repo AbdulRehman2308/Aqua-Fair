@@ -2,6 +2,7 @@
 #include "ResidentialArea.h"
 #include <fstream>
 #include <sstream>
+#include <iostream>
 
 ResidentialArea::ResidentialArea(int id, string name, int population,
     double requiredWater, double allocatedWater)
@@ -33,6 +34,25 @@ void ResidentialArea::setAllocatedWater(double amount)
     {
         allocatedWater = amount;
     }
+}
+
+void ResidentialArea::addHousehold(const Household& household)
+{
+    households.push_back(household);
+}
+
+void ResidentialArea::displayHouseholds() const
+{
+    for (const Household& household : households)
+    {
+        household.displayHousehold();
+        cout << "----------------------" << endl;
+    }
+}
+
+int ResidentialArea::getHouseholdCount() const
+{
+    return static_cast<int>(households.size());
 }
 
 bool ResidentialArea::saveToFile(const string& filename) const

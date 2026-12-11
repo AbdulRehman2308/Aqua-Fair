@@ -80,6 +80,46 @@ int main()
     areas.push_back(ResidentialArea(2, "Area B", 1500, 900, 400));
     areas.push_back(ResidentialArea(3, "Area C", 800, 500, 400));
 
+    // Add Households to Area A
+    Household h1(101, "Household 101", 5, 150);
+    Household h2(102, "Household 102", 4, 120);
+
+    h1.setWaterAllocated(140);
+    h2.setWaterAllocated(110);
+
+    areas[0].addHousehold(h1);
+    areas[0].addHousehold(h2);
+
+    // Save Household Records
+    bool saved1 = h1.saveToFile("data/households.csv");
+    bool saved2 = h2.saveToFile("data/households.csv");
+
+    if (saved1 && saved2)
+        cout << "\nHousehold records saved successfully!" << endl;
+    else
+        cout << "\nError saving household records!" << endl;
+
+    // Test Loading Household From CSV
+    Household loadedHousehold(101, "", 0, 0);
+
+    if (loadedHousehold.loadFromFile("data/households.csv"))
+    {
+        cout << "\n--- Loaded Household From CSV ---" << endl;
+        loadedHousehold.displayHousehold();
+    }
+    else
+    {
+        cout << "\nError loading household!" << endl;
+    }
+
+    // Display Household Information
+    cout << "\n--- Area A Household Records ---" << endl;
+
+    areas[0].displayHouseholds();
+
+    cout << "Total Households: "
+        << areas[0].getHouseholdCount() << endl;
+
     // Shortage Ranking
     ShortageAnalyzer::rankAreas(areas);
 
