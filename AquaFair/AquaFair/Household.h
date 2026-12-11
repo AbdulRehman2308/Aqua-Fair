@@ -12,6 +12,11 @@ private:
     double waterRequirement;
     double waterAllocated;
 
+    // Friend Function
+    friend void compareHouseholds(
+        const Household& h1,
+        const Household& h2);
+
 public:
     Household();
 

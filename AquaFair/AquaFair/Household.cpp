@@ -196,3 +196,27 @@ bool Household::loadFromFile(const string& filename)
     file.close();
     return false;
 }
+
+// Friend Function
+void compareHouseholds(
+    const Household& h1,
+    const Household& h2)
+{
+    cout << "\n--- Household Comparison ---" << endl;
+
+    if (h1.waterRequirement > h2.waterRequirement)
+    {
+        cout << h1.householdName
+            << " requires more water." << endl;
+    }
+    else if (h2.waterRequirement > h1.waterRequirement)
+    {
+        cout << h2.householdName
+            << " requires more water." << endl;
+    }
+    else
+    {
+        cout << "Both households have equal water requirements."
+            << endl;
+    }
+}

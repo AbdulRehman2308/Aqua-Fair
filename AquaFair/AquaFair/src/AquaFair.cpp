@@ -109,6 +109,9 @@ int main()
         h1.setWaterAllocated(140);
         h2.setWaterAllocated(110);
 
+        // Friend Function Test
+        compareHouseholds(h1, h2);
+
         // Add Households to Area A
         areas[0].addHousehold(h1);
         areas[0].addHousehold(h2);
