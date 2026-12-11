@@ -1,3 +1,4 @@
+
 #include "WaterDistributor.h"
 #include <algorithm>
 
@@ -9,20 +10,47 @@ void WaterDistributor::equalDistribution(
     if (areas.empty() || availableWater <= 0)
         return;
 
-    double waterPerArea = availableWater / areas.size();
-
-    for (ResidentialArea& area : areas)
+    while (availableWater > 0.000001)
     {
-        double remainingNeed =
-            area.getRequiredWater() - area.getAllocatedWater();
+        int activeAreas = 0;
 
-        if (remainingNeed < 0)
-            remainingNeed = 0;
+        // Count areas that still need water
+        for (const ResidentialArea& area : areas)
+        {
+            double remainingNeed =
+                area.getRequiredWater() - area.getAllocatedWater();
 
-        double allocation = std::min(waterPerArea, remainingNeed);
+            if (remainingNeed > 0.000001)
+                activeAreas++;
+        }
 
-        area.setAllocatedWater(
-            area.getAllocatedWater() + allocation);
+        if (activeAreas == 0)
+            break;
+
+        double waterPerArea = availableWater / activeAreas;
+        double distributedWater = 0;
+
+        // Distribute water equally among active areas
+        for (ResidentialArea& area : areas)
+        {
+            double remainingNeed =
+                area.getRequiredWater() - area.getAllocatedWater();
+
+            if (remainingNeed <= 0.000001)
+                continue;
+
+            double allocation = std::min(waterPerArea, remainingNeed);
+
+            area.setAllocatedWater(
+                area.getAllocatedWater() + allocation);
+
+            distributedWater += allocation;
+        }
+
+        if (distributedWater <= 0.000001)
+            break;
+
+        availableWater -= distributedWater;
     }
 }
 
