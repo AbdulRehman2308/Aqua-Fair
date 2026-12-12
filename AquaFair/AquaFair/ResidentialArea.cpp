@@ -71,6 +71,25 @@ void ResidentialArea::setAllocatedWater(double amount)
     }
 }
 
+void ResidentialArea::addHousehold(const Household& household)
+{
+    households.push_back(household);
+}
+
+void ResidentialArea::displayHouseholds() const
+{
+    for (const Household& household : households)
+    {
+        household.displayHousehold();
+        cout << "----------------------" << endl;
+    }
+}
+
+int ResidentialArea::getHouseholdCount() const
+{
+    return static_cast<int>(households.size());
+}
+
 bool ResidentialArea::saveToFile(const string& filename) const
 {
     ofstream file(filename, ios::app);

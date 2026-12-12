@@ -1,3 +1,4 @@
+
 #include "WaterTank.h"
 
 WaterTank::WaterTank(double capacity, double currentLevel)
@@ -10,6 +11,11 @@ WaterTank::WaterTank(double capacity, double currentLevel)
         this->currentLevel = 0;
     else
         this->currentLevel = currentLevel;
+}
+
+// Destructor
+WaterTank::~WaterTank()
+{
 }
 
 double WaterTank::getCapacity() const
