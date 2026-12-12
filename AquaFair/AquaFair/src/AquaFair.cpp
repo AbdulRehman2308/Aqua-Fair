@@ -158,11 +158,15 @@ void displayHouseholdFeatures(vector<ResidentialArea>& areas)
     // Display Household Information
     cout << "\n--- Area Household Records ---" << endl;
 
-    areas[0].displayHouseholds();
+    for (const ResidentialArea& area : areas)
+    {
+        cout << "\nArea: " << area.getName() << endl;
 
-    cout << "Total Households: "
-        << areas[0].getHouseholdCount() << endl;
+        area.displayHouseholds();
 
+        cout << "Total Households: "
+            << area.getHouseholdCount() << endl;
+    }
     // Simulation Test
     WaterSupply testSupply("Simulation Reservoir", 1000, 1000);
 
