@@ -47,7 +47,20 @@ void Household::setWaterAllocated(double water)
         waterAllocated = water;
     }
 }
+void Household::allocateWater(double amount)
+{
+    if (amount > 0)
+    {
+        double remainingWater = waterRequirement - waterAllocated;
 
+        if (amount > remainingWater)
+        {
+            amount = remainingWater;
+        }
+
+        waterAllocated += amount;
+    }
+}
 int Household::getHouseholdID() const
 {
     return householdID;

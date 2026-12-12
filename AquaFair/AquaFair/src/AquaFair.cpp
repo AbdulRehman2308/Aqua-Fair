@@ -92,8 +92,11 @@ int main()
         areas.push_back(ResidentialArea(2, "Area B", 1500, 900, 400));
         areas.push_back(ResidentialArea(3, "Area C", 800, 500, 400));
     }
-   
-
+    // Load saved household data
+    for (ResidentialArea& area : areas)
+    {
+        area.loadHouseholdsFromFile("households.csv");
+    }
     do
     {
         cout << "\n=================================" << endl;
@@ -109,6 +112,7 @@ int main()
         cout << "7. Compare Distribution" << endl;
         cout << "8. Emergency Water Request" << endl;
         cout << "9. View Emergency Requests" << endl;
+        cout << "11. Manage Households" << endl;
         cout << "10. Exit" << endl;
 
         cout << "\nEnter your choice: ";
@@ -575,8 +579,120 @@ int main()
             cout << "\nThank you for using AquaFair!" << endl;
             break;
 
-        default:
-            cout << "\nInvalid choice! Please try again." << endl;
+        case 11:
+        {
+            int areaId, people, subChoice;
+            double amount;
+
+            cout << "\n--- Manage Households ---" << endl;
+            cout << "1. Add Household" << endl;
+            cout << "2. View Households" << endl;
+            cout << "3. Allocate Water to Households" << endl;
+            cout << "Enter choice: ";
+            cin >> subChoice;
+
+            cout << "\nEnter Area ID: ";
+            cin >> areaId;
+
+            ResidentialArea* selectedArea = nullptr;
+
+            for (ResidentialArea& area : areas)
+            {
+                if (area.getId() == areaId)
+                {
+                    selectedArea = &area;
+                    break;
+                }
+            }
+
+            if (selectedArea == nullptr)
+            {
+                cout << "Area not found!" << endl;
+                break;
+            }
+
+            if (subChoice == 1)
+            {
+                cout << "Enter Number of People: ";
+                cin >> people;
+
+                if (people <= 0)
+                {
+                    cout << "Invalid number of people!" << endl;
+                    break;
+                }
+
+                selectedArea->addHousehold(people);
+
+                if (selectedArea->saveHouseholdsToFile("households.csv"))
+                {
+                    cout << "Household Added and Saved Successfully!" << endl;
+                }
+                else
+                {
+                    cout << "Unable to save household!" << endl;
+                }
+            }
+            else if (subChoice == 2)
+            {
+                selectedArea->displayHouseholds();
+            }
+            else if (subChoice == 3)
+            {
+                if (selectedArea->getHouseholdCount() == 0)
+                {
+                    cout << "No households available!" << endl;
+                    break;
+                }
+
+                cout << "Available Water: "
+                    << supply.getTotalAvailable() << " litres" << endl;
+
+                cout << "Enter Water Amount (litres): ";
+                cin >> amount;
+
+                if (amount <= 0)
+                {
+                    cout << "Invalid water amount!" << endl;
+                    break;
+                }
+
+                if (amount > supply.getTotalAvailable())
+                {
+                    cout << "Not enough water available!" << endl;
+                    break;
+                }
+
+                double distributed =
+                    selectedArea->allocateWaterToHouseholds(amount);
+
+                if (distributed > 0)
+                {
+                    supply.deductWater(distributed);
+
+                    if (selectedArea->saveHouseholdsToFile("households.csv"))
+                    {
+                        cout << "Household allocation saved successfully!" << endl;
+                        cout << "Water actually distributed: "
+                            << distributed << " litres" << endl;
+                        cout << "Remaining Water Supply: "
+                            << supply.getTotalAvailable() << " litres" << endl;
+                    }
+                    else
+                    {
+                        cout << "Unable to save household allocation!" << endl;
+                    }
+                }
+            }
+            else
+            {
+                cout << "Invalid choice!" << endl;
+            }
+
+            break;
+        }
+                default:
+                    cout << "\nInvalid choice! Please try again." << endl;
         }
 
     } while (choice != 10);

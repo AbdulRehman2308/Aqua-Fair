@@ -26,7 +26,7 @@ public:
     ~Household();
 
     void setWaterAllocated(double water);
-
+    void allocateWater(double amount);
     int getHouseholdID() const;
     string getHouseholdName() const;
     int getNumberOfPeople() const;

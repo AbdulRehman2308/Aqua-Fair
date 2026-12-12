@@ -22,7 +22,10 @@ public:
     void addHousehold(const Household& household);
     void addHousehold(int people);
     void displayHouseholds() const;
+    double allocateWaterToHouseholds(double amount);
     int getHouseholdCount() const;
+    bool saveHouseholdsToFile(const string& filename) const;
+    bool loadHouseholdsFromFile(const string& filename);
     bool saveToFile(const string& filename) const override;
     bool loadFromFile(const string& filename) override;
 };
