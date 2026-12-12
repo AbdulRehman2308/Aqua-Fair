@@ -426,3 +426,4 @@ FodyWeavers.xsd
 #*.lscache
 /AquaFair/AquaFair/requests.txt
 /AquaFair/AquaFair/areas.txt
+/AquaFair/AquaFair/households.csv
