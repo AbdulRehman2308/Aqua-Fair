@@ -14,7 +14,6 @@ void WaterDistributor::equalDistribution(
     {
         int activeAreas = 0;
 
-        // Count areas that still need water
         for (const ResidentialArea& area : areas)
         {
             double remainingNeed =
@@ -30,7 +29,6 @@ void WaterDistributor::equalDistribution(
         double waterPerArea = availableWater / activeAreas;
         double distributedWater = 0;
 
-        // Distribute water equally among active areas
         for (ResidentialArea& area : areas)
         {
             double remainingNeed =
@@ -39,7 +37,8 @@ void WaterDistributor::equalDistribution(
             if (remainingNeed <= 0.000001)
                 continue;
 
-            double allocation = std::min(waterPerArea, remainingNeed);
+            double allocation =
+                std::min(waterPerArea, remainingNeed);
 
             area.setAllocatedWater(
                 area.getAllocatedWater() + allocation);
@@ -59,9 +58,10 @@ void WaterDistributor::priorityDistribution(
     std::vector<ResidentialArea>& areas,
     double availableWater)
 {
-    if (availableWater <= 0)
+    if (areas.empty() || availableWater <= 0)
         return;
 
+    // Sort areas according to highest shortage
     std::sort(areas.begin(), areas.end(),
         [](const ResidentialArea& a, const ResidentialArea& b)
         {
@@ -74,18 +74,20 @@ void WaterDistributor::priorityDistribution(
             return shortageA > shortageB;
         });
 
+    // Give water to areas with highest shortage first
     for (ResidentialArea& area : areas)
     {
-        if (availableWater <= 0)
+        if (availableWater <= 0.000001)
             break;
 
         double shortage =
             area.getRequiredWater() - area.getAllocatedWater();
 
-        if (shortage <= 0)
+        if (shortage <= 0.000001)
             continue;
 
-        double allocation = std::min(shortage, availableWater);
+        double allocation =
+            std::min(shortage, availableWater);
 
         area.setAllocatedWater(
             area.getAllocatedWater() + allocation);

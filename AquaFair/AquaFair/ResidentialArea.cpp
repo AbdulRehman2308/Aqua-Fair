@@ -1,4 +1,3 @@
-
 #include "ResidentialArea.h"
 #include <fstream>
 #include <sstream>
@@ -7,14 +6,84 @@
 using namespace std;
 
 ResidentialArea::ResidentialArea(int id, string name, int population,
-    double requiredWater, double allocatedWater)
+    double requiredWater, double allocatedWater, string urgency)
     : Entity(id, name)
 {
     this->population = population;
     this->requiredWater = requiredWater;
     this->allocatedWater = allocatedWater;
+    setUrgency(urgency);
 }
 
+// Getters
+int ResidentialArea::getPopulation() const
+{
+    return population;
+}
+
+double ResidentialArea::getRequiredWater() const
+{
+    return requiredWater;
+}
+
+double ResidentialArea::getAllocatedWater() const
+{
+    return allocatedWater;
+}
+
+string ResidentialArea::getUrgency() const
+{
+    return urgency;
+}
+
+// Setters
+void ResidentialArea::setName(string newName)
+{
+    if (!newName.empty())
+    {
+        name = newName;
+    }
+}
+
+void ResidentialArea::setPopulation(int newPopulation)
+{
+    if (newPopulation >= 0)
+    {
+        population = newPopulation;
+    }
+}
+
+void ResidentialArea::setRequiredWater(double amount)
+{
+    if (amount >= 0)
+    {
+        requiredWater = amount;
+    }
+}
+
+void ResidentialArea::setAllocatedWater(double amount)
+{
+    if (amount >= 0)
+    {
+        allocatedWater = amount;
+    }
+}
+
+void ResidentialArea::setUrgency(string newUrgency)
+{
+    if (newUrgency == "Low" ||
+        newUrgency == "Medium" ||
+        newUrgency == "High")
+    {
+        urgency = newUrgency;
+    }
+    else
+    {
+        urgency = "Medium";
+    }
+}
+
+// Household functions
 void ResidentialArea::addHousehold(const Household& household)
 {
     households.push_back(household);
@@ -52,29 +121,7 @@ int ResidentialArea::getHouseholdCount() const
     return static_cast<int>(households.size());
 }
 
-int ResidentialArea::getPopulation() const
-{
-    return population;
-}
-
-double ResidentialArea::getRequiredWater() const
-{
-    return requiredWater;
-}
-
-double ResidentialArea::getAllocatedWater() const
-{
-    return allocatedWater;
-}
-
-void ResidentialArea::setAllocatedWater(double amount)
-{
-    if (amount >= 0)
-    {
-        allocatedWater = amount;
-    }
-}
-
+// Save area to file
 bool ResidentialArea::saveToFile(const string& filename) const
 {
     ofstream file(filename, ios::app);
@@ -85,12 +132,14 @@ bool ResidentialArea::saveToFile(const string& filename) const
     }
 
     file << id << "," << name << "," << population << ","
-        << requiredWater << "," << allocatedWater << endl;
+        << requiredWater << "," << allocatedWater << ","
+        << urgency << endl;
 
     file.close();
     return true;
 }
 
+// Load area from file
 bool ResidentialArea::loadFromFile(const string& filename)
 {
     ifstream file(filename);
@@ -109,6 +158,7 @@ bool ResidentialArea::loadFromFile(const string& filename)
         int fileId, filePopulation;
         double fileRequired, fileAllocated;
         string fileName;
+        string fileUrgency = "Medium";
         char comma;
 
         if (!(ss >> fileId >> comma) || comma != ',')
@@ -126,12 +176,19 @@ bool ResidentialArea::loadFromFile(const string& filename)
         if (!(ss >> fileAllocated))
             continue;
 
+        // Read urgency if it exists
+        if (ss >> comma && comma == ',')
+        {
+            getline(ss, fileUrgency);
+        }
+
         if (fileId == id)
         {
             name = fileName;
             population = filePopulation;
             requiredWater = fileRequired;
             allocatedWater = fileAllocated;
+            setUrgency(fileUrgency);
 
             file.close();
             return true;
