@@ -1,4 +1,6 @@
+
 #pragma once
+
 #include "WaterTank.h"
 #include <string>
 
@@ -17,6 +19,8 @@ public:
     string getSourceName() const;
     double getTotalAvailable() const;
 
+    // Function Overloading
+    void reduceSupply();
     void reduceSupply(double percentage);
     void deductWater(double amount);
 

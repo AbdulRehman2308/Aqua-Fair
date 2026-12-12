@@ -5,9 +5,6 @@
 #include <iostream>
 #include <algorithm>
 
-using namespace std;
-
-// Constructor
 ResidentialArea::ResidentialArea(int id, string name, int population,
     double requiredWater, double allocatedWater)
     : Entity(id, name)
@@ -16,8 +13,6 @@ ResidentialArea::ResidentialArea(int id, string name, int population,
     this->requiredWater = requiredWater;
     this->allocatedWater = allocatedWater;
 }
-
-// Add Household using existing Household object
 void ResidentialArea::addHousehold(const Household& household)
 {
     households.push_back(household);
@@ -98,8 +93,6 @@ int ResidentialArea::getHouseholdCount() const
 {
     return static_cast<int>(households.size());
 }
-
-// Get population
 int ResidentialArea::getPopulation() const
 {
     return population;

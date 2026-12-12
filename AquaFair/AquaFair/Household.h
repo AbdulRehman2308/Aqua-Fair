@@ -1,3 +1,4 @@
+
 #pragma once
 #include <string>
 using namespace std;
@@ -13,16 +14,20 @@ private:
 
     static int nextHouseholdID;
 
+    // Friend Function
     friend void compareHouseholds(
         const Household& h1,
         const Household& h2);
 
 public:
     Household();
+
     Household(int id, string name, int people, double requirement);
 
+    // Static Counter
     static int getNextHouseholdID();
 
+    // Destructor
     ~Household();
 
     void setWaterAllocated(double water);

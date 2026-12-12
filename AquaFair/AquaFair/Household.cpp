@@ -1,3 +1,4 @@
+
 #include "Household.h"
 #include <iostream>
 #include <fstream>
@@ -36,9 +37,9 @@ int Household::getNextHouseholdID()
     return nextHouseholdID;
 }
 
-// Destructor
 Household::~Household()
-{}
+{
+}
 
 void Household::setWaterAllocated(double water)
 {

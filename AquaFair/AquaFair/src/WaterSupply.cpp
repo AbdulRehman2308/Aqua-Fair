@@ -1,3 +1,4 @@
+
 #include "WaterSupply.h"
 
 WaterSupply::WaterSupply(string sourceName, double totalAvailable, double tankCapacity)
@@ -21,6 +22,11 @@ void WaterSupply::deductWater(double amount)
         totalAvailable -= amount;
         tank.removeWater(amount);
     }
+}
+
+void WaterSupply::reduceSupply()
+{
+    reduceSupply(20);
 }
 
 void WaterSupply::reduceSupply(double percentage)
