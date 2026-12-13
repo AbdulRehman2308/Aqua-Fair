@@ -1,3 +1,4 @@
+
 #pragma once
 using namespace std;
 
@@ -9,6 +10,8 @@ private:
 
 public:
     WaterTank(double capacity = 0, double currentLevel = 0);
+
+    ~WaterTank();
 
     double getCapacity() const;
     double getCurrentLevel() const;

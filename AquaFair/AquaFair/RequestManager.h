@@ -2,6 +2,7 @@
 
 #include "WaterRequest.h"
 #include "ResidentialArea.h"
+#include "WaterSupply.h"
 
 class RequestManager
 {
@@ -16,6 +17,6 @@ public:
     static bool reviewRequest(
         WaterRequest& request,
         ResidentialArea& area,
-        double& availableWater,
+        WaterSupply& supply,
         bool adminApproved);
 };
