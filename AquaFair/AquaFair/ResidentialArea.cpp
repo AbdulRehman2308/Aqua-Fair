@@ -1,4 +1,3 @@
-
 #include "ResidentialArea.h"
 #include <fstream>
 #include <sstream>
@@ -6,13 +5,83 @@
 #include <algorithm>
 
 ResidentialArea::ResidentialArea(int id, string name, int population,
-    double requiredWater, double allocatedWater)
+    double requiredWater, double allocatedWater, string urgency)
     : Entity(id, name)
 {
     this->population = population;
     this->requiredWater = requiredWater;
     this->allocatedWater = allocatedWater;
+    setUrgency(urgency);
 }
+// Getters
+int ResidentialArea::getPopulation() const
+{
+    return population;
+}
+
+double ResidentialArea::getRequiredWater() const
+{
+    return requiredWater;
+}
+
+double ResidentialArea::getAllocatedWater() const
+{
+    return allocatedWater;
+}
+
+string ResidentialArea::getUrgency() const
+{
+    return urgency;
+}
+
+// Setters
+void ResidentialArea::setName(string newName)
+{
+    if (!newName.empty())
+    {
+        name = newName;
+    }
+}
+
+void ResidentialArea::setPopulation(int newPopulation)
+{
+    if (newPopulation >= 0)
+    {
+        population = newPopulation;
+    }
+}
+
+void ResidentialArea::setRequiredWater(double amount)
+{
+    if (amount >= 0)
+    {
+        requiredWater = amount;
+    }
+}
+
+void ResidentialArea::setAllocatedWater(double amount)
+{
+    if (amount >= 0)
+    {
+        allocatedWater = amount;
+    }
+}
+
+void ResidentialArea::setUrgency(string newUrgency)
+{
+    if (newUrgency == "Low" ||
+        newUrgency == "Medium" ||
+        newUrgency == "High")
+    {
+        urgency = newUrgency;
+    }
+    else
+    {
+        urgency = "Medium";
+    }
+}
+
+// Household functions
 void ResidentialArea::addHousehold(const Household& household)
 {
     households.push_back(household);
@@ -93,58 +162,30 @@ int ResidentialArea::getHouseholdCount() const
 {
     return static_cast<int>(households.size());
 }
-int ResidentialArea::getPopulation() const
-{
-    return population;
-}
 
-// Get required water
-double ResidentialArea::getRequiredWater() const
-{
-    return requiredWater;
-}
-
-// Get allocated water
-double ResidentialArea::getAllocatedWater() const
-{
-    return allocatedWater;
-}
-
-// Set allocated water
-void ResidentialArea::setAllocatedWater(double amount)
-{
-    if (amount >= 0)
-    {
-        allocatedWater = amount;
-    }
-}
-
-// Save residential area to file
+// Save Residential Area
 bool ResidentialArea::saveToFile(const string& filename) const
 {
     ofstream file(filename, ios::app);
 
     if (!file.is_open())
-    {
         return false;
-    }
 
     file << id << "," << name << "," << population << ","
-        << requiredWater << "," << allocatedWater << endl;
+        << requiredWater << "," << allocatedWater << ","
+        << urgency << endl;
 
     file.close();
     return true;
 }
 
-// Load residential area from file
+// Load Residential Area
 bool ResidentialArea::loadFromFile(const string& filename)
 {
     ifstream file(filename);
 
     if (!file.is_open())
-    {
         return false;
-    }
 
     string line;
 
@@ -152,12 +193,13 @@ bool ResidentialArea::loadFromFile(const string& filename)
     {
         stringstream ss(line);
 
-        int fileId, filePopulation;
+        int fileID, filePopulation;
         double fileRequired, fileAllocated;
         string fileName;
+        string fileUrgency = "Medium";
         char comma;
 
-        if (!(ss >> fileId >> comma) || comma != ',')
+        if (!(ss >> fileID >> comma) || comma != ',')
             continue;
 
         if (!getline(ss, fileName, ','))
@@ -172,12 +214,16 @@ bool ResidentialArea::loadFromFile(const string& filename)
         if (!(ss >> fileAllocated))
             continue;
 
-        if (fileId == id)
+        if (ss >> comma && comma == ',')
+            getline(ss, fileUrgency);
+
+        if (fileID == id)
         {
             name = fileName;
             population = filePopulation;
             requiredWater = fileRequired;
             allocatedWater = fileAllocated;
+            setUrgency(fileUrgency);
 
             file.close();
             return true;
@@ -188,7 +234,7 @@ bool ResidentialArea::loadFromFile(const string& filename)
     return false;
 }
 
-// Save households to CSV file
+// Save Households to CSV
 bool ResidentialArea::saveHouseholdsToFile(const string& filename) const
 {
     vector<string> records;
@@ -196,7 +242,6 @@ bool ResidentialArea::saveHouseholdsToFile(const string& filename) const
 
     string line;
 
-    // Keep records belonging to other areas
     while (getline(inputFile, line))
     {
         stringstream ss(line);
@@ -210,14 +255,11 @@ bool ResidentialArea::saveHouseholdsToFile(const string& filename) const
         }
 
         if (fileAreaID != id)
-        {
             records.push_back(line);
-        }
     }
 
     inputFile.close();
 
-    // Add current area's households
     for (const Household& household : households)
     {
         string record =
@@ -234,28 +276,22 @@ bool ResidentialArea::saveHouseholdsToFile(const string& filename) const
     ofstream outputFile(filename);
 
     if (!outputFile.is_open())
-    {
         return false;
-    }
 
     for (const string& record : records)
-    {
         outputFile << record << endl;
-    }
 
     outputFile.close();
     return true;
 }
 
-// Load households from CSV file
+// Load Households from CSV
 bool ResidentialArea::loadHouseholdsFromFile(const string& filename)
 {
     ifstream file(filename);
 
     if (!file.is_open())
-    {
         return false;
-    }
 
     households.clear();
 
