@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <vector>
 #include <fstream>
@@ -418,7 +417,6 @@ void runWaterSupplySimulation(WaterSupply& supply)
         cout << "\nSimulation Error: " << e.what() << endl;
     }
 }
-
 // Main Function
 int main()
 {
@@ -552,7 +550,11 @@ int main()
             cout << "9. View Emergency Requests" << endl;
             cout << "10. Household and OOP Features" << endl;
             cout << "11. Manage Households" << endl;
-            cout << "12. Exit" << endl;
+            cout << "12. Search Residential Area" << endl;
+            cout << "13. Edit Residential Area" << endl;
+            cout << "14. Delete Residential Area" << endl;
+            cout << "15. Water Supply Simulation" << endl;
+            cout << "16. Exit" << endl;
 
             cout << "\nEnter your choice: ";
             cin >> choice;
@@ -809,7 +811,6 @@ int main()
 
                 break;
             }
-
             // Emergency Water Request
             case 8:
             {
@@ -1079,7 +1080,36 @@ int main()
                 break;
             }
 
+            // Search Residential Area
             case 12:
+            {
+                searchResidentialArea(areas);
+                break;
+            }
+
+            // Edit Residential Area
+            case 13:
+            {
+                editResidentialArea(areas);
+                break;
+            }
+
+            // Delete Residential Area
+            case 14:
+            {
+                deleteResidentialArea(areas);
+                break;
+            }
+
+            // Water Supply Simulation
+            case 15:
+            {
+                runWaterSupplySimulation(supply);
+                break;
+            }
+
+            // Exit
+            case 16:
             {
                 cout << "\nThank you for using AquaFair!" << endl;
                 break;
@@ -1095,7 +1125,7 @@ int main()
             // Save the actual reservoir balance after every menu operation
             saveWaterSupply(supply);
 
-        } while (choice != 12);
+        } while (choice != 16);
     }
     catch (const exception& e)
     {
